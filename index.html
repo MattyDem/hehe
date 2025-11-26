@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>loading...</title>
+    <style>
+        body {
+            background:black;
+            color:white;
+            font-size:40px;
+            text-align:center;
+            padding-top:100px;
+        }
+    </style>
+</head>
+<body>
+
+<p>Loading...</p>
+
+<audio id="sound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_44eca35acb.mp3?filename=windows-error-203300.mp3" autoplay></audio>
+
+<script>
+const sound = document.getElementById("sound");
+sound.volume = 1;
+
+let flashing = setInterval(() => {
+    document.body.style.background =
+        document.body.style.background === "black" ? "red" : "black";
+}, 50);
+
+
+setTimeout(() => {
+    for (let i = 0; i < 500000000; i++) {}
+}, 200);
+
+setTimeout(() => {
+    for (let i = 0; i < 10; i++) alert("SYSTEM ERROR!");
+    clearInterval(flashing);
+    document.body.style.background = "black";
+}, 2000);
+
+</script>
+
+</body>
+</html>
